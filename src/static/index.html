@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanSnap — AI Background People Remover</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo-container">
+      <div class="logo-icon">✨</div>
+      <div class="logo-text">CleanSnap <span class="badge">AI Studio</span></div>
+    </div>
+    <div class="header-status">
+      <span class="status-dot"></span> Local YOLOv8 & AI Inpainter
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Upload Section -->
+    <section id="uploadSection" class="card upload-card">
+      <div id="dropZone" class="drop-zone">
+        <div class="upload-icon">📸</div>
+        <h2>Upload your photo</h2>
+        <p class="upload-subtitle">Drag and drop any image file here, or click to browse</p>
+        <input type="file" id="fileInput" accept="image/*" class="file-input">
+        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">Select Photo</button>
+      </div>
+    </section>
+
+    <!-- Interactive Editor Section (Hidden initially) -->
+    <section id="editorSection" class="editor-grid hidden">
+
+      <!-- Left Column: Canvas Preview -->
+      <div class="card canvas-card">
+        <div class="card-header">
+          <h3>Interactive Selection</h3>
+          <span class="instruction-tag">Click on any person box to toggle removal</span>
+        </div>
+        <div class="canvas-wrapper">
+          <img id="sourceImage" class="source-img" alt="Uploaded photo">
+          <canvas id="bboxCanvas" class="bbox-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Column: Control Panel -->
+      <div class="card controls-card">
+        <div class="card-header">
+          <h3>Detected People</h3>
+          <button class="btn btn-sm btn-outline" id="autoBgBtn">Auto-select Background</button>
+        </div>
+
+        <div id="peopleList" class="people-list">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="settings-group">
+          <label for="dilationRange">Mask Edge Expansion: <span id="dilationVal">12</span>px</label>
+          <input type="range" id="dilationRange" min="0" max="30" value="12" class="range-slider">
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-secondary" id="resetBtn">Reset Photo</button>
+          <button class="btn btn-accent" id="inpaintBtn">
+            <span class="btn-text">Remove Selected People</span>
+            <span class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Result Output Section (Hidden initially) -->
+    <section id="resultSection" class="card result-card hidden">
+      <div class="card-header">
+        <h3>Result Preview</h3>
+        <div class="result-actions">
+          <button class="btn btn-outline" id="editAgainBtn">Edit Again</button>
+          <a id="downloadBtn" download="clean_photo.jpg" href="#" class="btn btn-primary">Download Image</a>
+        </div>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="image-box">
+          <span class="box-label">Original</span>
+          <img id="originalPreview" alt="Original photo">
+        </div>
+        <div class="image-box">
+          <span class="box-label highlight">Cleaned (Inpainted)</span>
+          <img id="resultPreview" alt="Inpainted result">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

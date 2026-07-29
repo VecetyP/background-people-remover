@@ -46,9 +46,24 @@ Thumbs.db
 ehthumbs.db
 
 # Models / Heavy Weights / Large Binaries
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
 models/*.pth
 models/*.onnx
 models/*.safetensors
 models/*.bin
 models/*.pt
 !models/.gitkeep
+
+# Uploaded and generated sample assets
+assets/uploads/*
+!assets/uploads/.gitkeep
+assets/outputs/*
+!assets/outputs/.gitkeep
+assets/test.jpg
+assets/output.jpg
+assets/preview_detected.jpg
+assets/mask_debug.jpg
